@@ -1,0 +1,31 @@
+{
+  "ci": {
+    "collect": {
+      "url": ["http://127.0.0.1:4173/"],
+      "startServerCommand": "vite --host 127.0.0.1 --port 4173",
+      "staticDistDir": "dist",
+      "upload": {
+        "target": "temporary-public-storage"
+      },
+      "chromeFlags": "--no-sandbox --disable-gpu",
+      "settings": {
+        "screenOrientation": { "width": 360, "height": 640 },
+        "locale": "en",
+        "throttling": {
+          "cpuSlowdownMultiplier": 4,
+          "networkCondition": "Slow 4G"
+        }
+      }
+    },
+    "assert": {
+      "assertions": {
+        "first-contentful-paint": ["error", { "maxBytes": 3000 }],
+        "interactive": ["error"],
+        "largest-contentful-paint": ["error", { "maxSeconds": 2.5 }],
+        "cumulative-layout-shift": ["error", { "maxScore": 0.1 }],
+        "max-potential-fid": ["error", { "maxMilliseconds": 200 }],
+        "total-byte-weight": ["error", { "maxBytes": 184320 }]
+      }
+    }
+  }
+}
