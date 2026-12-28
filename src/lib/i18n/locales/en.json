@@ -1,0 +1,429 @@
+{
+  "meta": {
+    "reviewStatus": "source"
+  },
+  "app": {
+    "name": "Constellation Civic"
+  },
+  "nav": {
+    "primary": "Main navigation",
+    "language": "Language",
+    "home": "Constellation Civic, go to Talk",
+    "talk": "Talk",
+    "complaints": "My complaints",
+    "settings": "Settings",
+    "skipToContent": "Skip to main content"
+  },
+  "languages": {
+    "label": "Language",
+    "options": {
+      "en": "English",
+      "mr": "मराठी",
+      "hi": "हिन्दी"
+    },
+    "englishNames": {
+      "en": "English",
+      "mr": "Marathi",
+      "hi": "Hindi"
+    }
+  },
+  "languageWelcome": {
+    "heading": "Choose your language",
+    "optionsLabel": "Choose the language you read most easily",
+    "suggested": "Suggested",
+    "optionHint": "Continue in {{language}}"
+  },
+  "pages": {
+    "talk": {
+      "title": "Talk",
+      "body": "Describe your problem by speaking or typing. Talk opens in a later step, once sign-in is ready."
+    },
+    "signin": {
+      "title": "Sign in",
+      "body": "You will sign in with your mobile number and a one-time code. This arrives in a later step."
+    },
+    "complaints": {
+      "title": "My complaints",
+      "body": "Complaints you file will be listed here with where each one stands. Filing arrives in a later step."
+    },
+    "complaint": {
+      "title": "Complaint",
+      "body": "The complaint's status, updates and promise dates will appear here. This page arrives in a later step."
+    },
+    "history": {
+      "title": "History",
+      "body": "Your past conversations and complaints will be kept here. History arrives in a later step."
+    },
+    "settings": {
+      "title": "Settings",
+      "body": "Language can be changed from the top bar. Sign-in, voice and other settings arrive in later steps."
+    }
+  },
+  "talk": {
+    "homeHeading": "Tell us what happened",
+    "talkToPerson": "Talk to a person",
+    "talkToPersonMessage": "I want to talk to a person.",
+    "threadLabel": "Conversation",
+    "thinking": "Thinking…",
+    "handedOff": "A person from the team will reply here. You can keep typing in the meantime.",
+    "yourComplaint": "your complaint",
+    "complaintChip": "{{category}} · {{date}}",
+    "composerLabel": "Type your complaint",
+    "composerPlaceholder": "Type your complaint",
+    "send": "Send",
+    "characterCount": "{{count}} / {{max}}",
+    "rateHint": "Up to 20 messages a minute, 300 a day.",
+    "slots": {
+      "description": "What happened",
+      "taluka": "Taluka",
+      "locality": "Locality or area"
+    },
+    "draft": {
+      "title": "What we have so far",
+      "stillNeeded": "Still needed:",
+      "complete": "Nothing else is needed. Check the summary below."
+    },
+    "confirmation": {
+      "title": "Please check this",
+      "expiresIn": "Confirm within {{time}}.",
+      "expired": "This confirmation has expired. Nothing was filed. Type a message below to continue.",
+      "confirm": "Looks right",
+      "filing": "Filing…",
+      "cancel": "Change something",
+      "changing": "Changing…",
+      "readItToMe": "Read it to me"
+    },
+    "voice": {
+      "micLabel": "Speak your complaint",
+      "micStopLabel": "Stop listening",
+      "sphereLabel": "Start a voice conversation",
+      "intro": "I’m here to help you report a problem. Tap the mic and tell me what happened.",
+      "playIntro": "Play intro",
+      "spokenReplies": "Spoken replies",
+      "homeIdle": "Tap the mic and speak, or type below.",
+      "sphereState": {
+        "idle": "Tap to speak",
+        "listening": "Listening",
+        "thinking": "One moment",
+        "speaking": "Speaking. Tap to stop",
+        "paused": "Paused",
+        "error": "Voice stopped. Tap to try again, or type instead."
+      },
+      "preview": {
+        "title": "Voice sphere preview",
+        "hint": "Development only. Choose a state and a quality tier.",
+        "statesLabel": "State",
+        "qualityLabel": "Quality",
+        "full": "Full",
+        "lite": "Lite",
+        "still": "Still"
+      },
+      "state": {
+        "listening": "Listening… Tap the mic when you are done.",
+        "review": "Is this right?",
+        "speaking": "Speaking… Tap Stop or the mic to interrupt.",
+        "paused": "Stopped. Tap Repeat to hear it again."
+      },
+      "reviewLabel": "What I heard",
+      "autoSendIn_one": "Sending in {{count}} second. Tap anywhere to stop.",
+      "autoSendIn_other": "Sending in {{count}} seconds. Tap anywhere to stop.",
+      "edit": "Edit",
+      "repeat": "Repeat",
+      "stop": "Stop",
+      "unsupported": "Voice typing isn’t available in this browser. You can type instead.",
+      "textOnly": "Reading aloud isn’t available on this device. The text is shown on screen.",
+      "firstUse": {
+        "title": "Before you speak",
+        "body": "Your browser may send your voice to its own provider to turn it into text. If you prefer, you can type instead.",
+        "continue": "Continue",
+        "notNow": "Not now"
+      },
+      "errors": {
+        "permissionDenied": "Microphone access is blocked. Allow the microphone in your browser settings, or type instead.",
+        "noSpeech": "I didn’t hear anything. Tap the mic and try again, or type instead.",
+        "network": "Voice typing needs a connection and couldn’t reach the speech service. Try again, or type instead.",
+        "audioCapture": "No microphone was found. Check that one is connected, or type instead.",
+        "unsupported": "Voice typing isn’t available in this browser. You can type instead.",
+        "aborted": "Voice typing stopped. Tap the mic to try again, or type instead.",
+        "unknown": "Voice typing stopped unexpectedly. Tap the mic to try again, or type instead.",
+        "nothingHeard": "I didn’t hear anything. Tap the mic to try again, or type below."
+      }
+    },
+    "promises": {
+      "status": {
+        "pending": "Pending",
+        "kept": "Kept",
+        "broken": "Broken"
+      },
+      "due": "Due {{date}}",
+      "noDueDate": "No date set"
+    },
+    "receipt": {
+      "title": "Your complaint is filed",
+      "loading": "Loading your complaint…",
+      "loadError": "We could not load your complaint details",
+      "retrying": "Trying again…",
+      "retry": "Try again",
+      "promisesLabel": "Our promises for this complaint",
+      "noPromises": "No dates have been set yet. We will tell you here when there is an update.",
+      "next": "We will update you here as your complaint moves forward.",
+      "track": "Track this complaint",
+      "due": "Due {{date}}",
+      "noDueDate": "No date set"
+    },
+    "errors": {
+      "tooLong": "A message can be up to 4,000 characters. Shorten it and try again.",
+      "rateLimited": "Too many messages. Your text is still here. Try again in {{time}}.",
+      "rateLimitedNoTime": "Too many messages. Your text is still here. Try again shortly.",
+      "offline": "You’re offline. Your text is still here. Send it when you’re back online.",
+      "network": "We couldn’t send that. Your text is still here. Check your connection and try again.",
+      "timeout": "That took too long. Your text is still here. Try again.",
+      "unavailable": "The service is unavailable right now. Your text is still here. Try again in a little while.",
+      "decisionRateLimited": "Too many attempts. Nothing was filed. Wait a moment and try again.",
+      "confirmUnavailable": "We couldn’t reach the service. Nothing was filed. Try again in a little while.",
+      "cancelUnavailable": "We couldn’t reach the service. Nothing was changed. Try again in a little while.",
+      "confirmFailed": "We couldn’t confirm that. Nothing was filed. Try again.",
+      "cancelFailed": "We couldn’t cancel that. Try again."
+    }
+  },
+  "signin": {
+    "heading": "Where should we reach you?",
+    "intro": "No password needed. We’ll send a six-digit code to your phone.",
+    "dialogTitle": "Sign in to continue",
+    "dialogDescription": "We’ll bring you straight back to what you were doing.",
+    "phoneLabel": "Mobile number",
+    "phoneHint": "10 digits, without +91 or 0",
+    "sendCode": "Send code",
+    "sending": "Sending…",
+    "codeSentTo": "Code sent to",
+    "codeLabel": "Six-digit code",
+    "codeHint": "Type the six digits from the message, or paste them here.",
+    "demoCodeHint": "Demo mode: any six digits work to sign in.",
+    "codeSentNotice": "If this number can receive messages, a code is on its way.",
+    "expiresIn": "Code expires in {{time}}",
+    "codeExpiredShort": "Code expired",
+    "keepSignedIn": "Keep me signed in",
+    "verify": "Verify",
+    "verifying": "Checking…",
+    "resend": "Resend code",
+    "resending": "Sending…",
+    "resendIn": "Resend code in {{time}}",
+    "changeNumber": "Change number",
+    "errors": {
+      "phone": "Enter a 10-digit mobile number starting with 6, 7, 8 or 9.",
+      "codeFormat": "Enter the six-digit code.",
+      "invalid": "That code is not right. Check it and try again.",
+      "invalidWithAttempts_one": "That code is not right. 1 try left.",
+      "invalidWithAttempts_other": "That code is not right. {{count}} tries left.",
+      "locked": "This code is locked after too many tries. Send a new code to try again.",
+      "expired": "This code has expired. Send a new code.",
+      "rateLimited": "Too many tries. Try again in {{time}}.",
+      "role": "This app is only for citizen accounts. Staff should use the staff app.",
+      "finish": "We could not finish signing in. Reload the page and try again."
+    }
+  },
+  "settings": {
+    "heading": "Settings",
+    "saved": "Saved",
+    "saving": "Saving…",
+    "saveError": "Could not save. Try again.",
+    "signIn": "Sign in",
+    "sections": {
+      "account": "Account",
+      "language": "Language",
+      "messages": "Messages",
+      "accessibility": "Accessibility",
+      "devices": "Signed in devices",
+      "data": "Your data",
+      "more": "More"
+    },
+    "account": {
+      "phone": "Mobile number",
+      "phoneHint": "This is the number linked to your account. It cannot be changed here."
+    },
+    "language": {
+      "label": "Language",
+      "description": "Used across the app and when we contact you.",
+      "groupLabel": "Choose language"
+    },
+    "messages": {
+      "title": "Keep complaint details out of messages",
+      "description": "We’ll only say that a complaint needs your attention, not what it is about.",
+      "sensitiveNote": "Sensitive complaints always stay private."
+    },
+    "accessibility": {
+      "deviceNote": "These settings are saved on this device.",
+      "largerText": "Larger text",
+      "largerTextDescription": "Makes text about 25% bigger without changing the layout.",
+      "switchScanning": "Switch scanning",
+      "switchScanningDescription": "Moves a highlight through actions. Space or Enter selects.",
+      "spokenReplies": "Spoken replies",
+      "spokenRepliesDescription": "Reads replies aloud when voice is available.",
+      "reduceEffects": "Reduce effects",
+      "reduceEffectsDescription": "Turns off movement and transitions.",
+      "scanSpeed": "Scan speed",
+      "scanEvery": "Every {{seconds}} seconds",
+      "faster": "Faster",
+      "slower": "Slower"
+    },
+    "devices": {
+      "loading": "Loading your devices…",
+      "thisDevice": "This device",
+      "otherDevice": "Signed in device",
+      "current": "Current",
+      "signedInOn": "Signed in {{date}}",
+      "revoke": "Revoke",
+      "revoking": "Revoking…",
+      "empty": "No devices are signed in.",
+      "onlyThis": "No other devices are signed in.",
+      "signedOutTitle": "Sign in to see your devices",
+      "signedOutBody": "We’ll show every phone and browser where your account is signed in.",
+      "loadError": "We could not load your signed-in devices.",
+      "retry": "Try again",
+      "revokeError": "Could not revoke that device. Try again."
+    },
+    "data": {
+      "title": "Request your data",
+      "description": "Ask for a copy of your data, a correction, or deletion.",
+      "action": "Start a request",
+      "dialogTitle": "What would you like to do?",
+      "dialogDescription": "Choose one. We will ask you to confirm before anything is sent.",
+      "typeLabel": "Type of request",
+      "access": "Access",
+      "accessDescription": "Get a copy of the personal data we hold about you.",
+      "correction": "Correction",
+      "correctionDescription": "Ask us to fix something that is wrong or incomplete.",
+      "deletion": "Deletion",
+      "deletionDescription": "Ask us to delete your personal data where the law allows.",
+      "continue": "Continue",
+      "confirmTitle": "Send this request?",
+      "confirmBody": "We will record this as a {{type}} request for your account.",
+      "confirmBodyDeletion": "We will record this as a deletion request for your account. Some records may need to be kept because the law requires it.",
+      "back": "Back",
+      "send": "Send request",
+      "sending": "Sending…",
+      "sentTitle": "Request received",
+      "sentBody": "We will contact you on your registered number about the next step.",
+      "done": "Done",
+      "error": "We could not send your request. Try again."
+    },
+    "more": {
+      "history": "Conversation history",
+      "historyDescription": "Past conversations with the assistant.",
+      "signOut": "Sign out",
+      "signingOut": "Signing out…",
+      "signOutError": "We could not sign you out. Check your connection and try again."
+    }
+  },
+  "notFound": {
+    "heading": "Page not found",
+    "body": "The page you were looking for does not exist or has moved.",
+    "action": "Go to Talk"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "routeTitle": "This page could not be shown",
+    "routeBody": "Something went wrong while opening this page. Try again, or go back to Talk.",
+    "retry": "Try again",
+    "copySupportCode": "Copy support code",
+    "supportCode": "Support code",
+    "supportCodeCopied": "Support code copied.",
+    "copyFailed": "Could not copy the code. Please note it down by hand.",
+    "codes": {
+      "VALIDATION_ERROR": "Some details need checking. Please review them and try again.",
+      "UNAUTHENTICATED": "Please sign in again to continue.",
+      "FORBIDDEN": "You do not have permission to do that.",
+      "NOT_FOUND": "We could not find what you were looking for.",
+      "CONFLICT": "This changed while you were working on it. Refresh and try again.",
+      "POLICY_BLOCKED": "This action is not allowed.",
+      "CONFIRMATION_REQUIRED": "Please confirm before continuing.",
+      "RATE_LIMITED": "Too many attempts. Wait a moment and try again.",
+      "TOOL_TIMEOUT": "This is taking too long. Please try again.",
+      "UPSTREAM_UNAVAILABLE": "A service we depend on is unavailable right now. Try again in a little while.",
+      "CIRCUIT_OPEN": "A service has paused after repeated failures. Try again shortly.",
+      "INTERNAL": "Something went wrong on our side. Try again in a little while.",
+      "NETWORK": "We could not reach the service. Check your connection and try again.",
+      "TIMEOUT": "The request took too long. Check your connection and try again.",
+      "UNKNOWN": "Something went wrong. Try again, or copy the support code below."
+    }
+  },
+  "states": {
+    "loading": "Loading"
+  },
+  "common": {
+    "close": "Close"
+  },
+  "complaints": {
+    "signInPrompt": "Sign in to see your complaints.",
+    "signIn": "Sign in",
+    "list": {
+      "title": "My complaints",
+      "report": "Report a problem",
+      "filtersLabel": "Filter complaints",
+      "filters": {
+        "all": "All",
+        "open": "Open",
+        "closed": "Closed"
+      },
+      "loading": "Loading your complaints",
+      "empty": "You have not filed any complaints yet. When you do, they will appear here.",
+      "loadMore": "Load more",
+      "error": "We could not load your complaints",
+      "retry": "Try again",
+      "filed": "Filed {{date}}",
+      "updated": "Updated {{when}}"
+    },
+    "detail": {
+      "signInPrompt": "Sign in to see this complaint.",
+      "back": "Back",
+      "details": "Details",
+      "progress": "Progress",
+      "promises": "Our promises",
+      "referenceShow": "Show reference number",
+      "referenceHide": "Hide reference number",
+      "referenceLabel": "Reference number",
+      "copy": "Copy",
+      "copied": "Copied.",
+      "sealedNote": "This complaint is sealed, so only a summary is shown.",
+      "statusReviewing": "A person is reviewing it",
+      "rows": {
+        "department": "Department",
+        "filed": "Filed",
+        "lastUpdate": "Last update",
+        "expectedBy": "Expected by",
+        "assignedLabel": "Assigned",
+        "assigned": "Assigned to an officer",
+        "notAssigned": "Not assigned yet"
+      },
+      "actions": {
+        "confirmDialogDescription": "Tell us how it went. Your answer updates the complaint.",
+        "addInfoTitle": "This complaint needs more information",
+        "addInfoButton": "Add information",
+        "addInfoDialogTitle": "Add information",
+        "addInfoDialogDescription": "Tell us what is missing so the complaint can move forward.",
+        "addInfoNoteLabel": "Note",
+        "addInfoNoteHint": "Up to 1,500 characters.",
+        "addInfoSubmit": "Add information",
+        "confirmTitle": "Is it fixed?",
+        "confirmYes": "Yes, it is fixed",
+        "confirmNo": "No, it is not",
+        "confirmCommentLabel": "Comment (optional)",
+        "confirmCommentHint": "Up to 500 characters.",
+        "confirmSubmit": "Confirm",
+        "stillNotFixed": "Still not fixed?",
+        "reopenYes": "Yes, reopen it",
+        "reopenCancel": "Cancel",
+        "reopenDialogDescription": "This complaint was closed. It can be reopened within 14 days of the last update."
+      },
+      "notFound": "We could not find that complaint.",
+      "invalidRef": "This complaint link is not valid.",
+      "loading": "Loading the complaint",
+      "error": "We could not load this complaint",
+      "retry": "Try again",
+      "conflict": "This changed while you were working on it. Refresh and try again.",
+      "noTimeline": "No updates have been recorded yet.",
+      "actionSuccess": "The complaint was updated.",
+      "actionEscalated": "The complaint was escalated."
+    }
+  }
+}

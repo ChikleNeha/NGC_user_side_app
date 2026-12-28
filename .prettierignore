@@ -1,0 +1,10 @@
+dist
+coverage
+playwright-report
+test-results
+node_modules
+package-lock.json
+public/mockServiceWorker.js
+docs
+.impeccable
+src/lib/api/schema.d.ts

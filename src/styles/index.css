@@ -1,0 +1,1122 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens: CSS variables are the single source of truth.
+ * Tailwind utilities map onto them through @theme inline.
+ */
+:root {
+  --paper: #faf9f7;
+  --surface: #ffffff;
+  --ink: #23283d;
+  --muted: #5c6173;
+  --line: #e5e3df;
+  --link: #34479a;
+
+  --coral: #f4a094;
+  --lilac: #c3b1e6;
+  --sky: #a9d4f5;
+  --hero-gradient: linear-gradient(100deg, var(--coral) 0%, var(--lilac) 50%, var(--sky) 100%);
+
+  --success: #1e6b52;
+  --success-bg: #e3f2ea;
+  --warn: #854707;
+  --warn-bg: #fdebd3;
+  --info: #2b4c9b;
+  --info-bg: #e4eafb;
+  --danger: #a32c2c;
+  --danger-bg: #fce9e9;
+
+  /* Larger text scales only type, never spacing, controls or layout. Toggled on <html>. */
+  --cc-text-scale: 1;
+
+  --font-serif-stack: 'Newsreader', 'Noto Serif Devanagari', Georgia, serif;
+  --shadow-float-value:
+    0 14px 34px -16px rgb(35 40 61 / 0.22), 0 3px 10px -4px rgb(35 40 61 / 0.08);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-link: var(--link);
+
+  --color-coral: var(--coral);
+  --color-lilac: var(--lilac);
+  --color-sky: var(--sky);
+
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+
+  --font-sans: var(--font-serif-stack);
+  --font-serif: var(--font-serif-stack);
+
+  --radius-input: 8px;
+  --radius-card: 14px;
+  --radius-chip: 9999px;
+
+  --shadow-float: var(--shadow-float-value);
+
+  --text-display: calc(clamp(2.25rem, 1.55rem + 3.4vw, 3.5rem) * var(--cc-text-scale));
+  --text-display--line-height: 1.1;
+  --text-display--font-weight: 600;
+
+  --text-h1: calc(clamp(1.75rem, 1.35rem + 1.9vw, 2.5rem) * var(--cc-text-scale));
+  --text-h1--line-height: 1.18;
+  --text-h1--font-weight: 600;
+
+  --text-h2: calc(clamp(1.375rem, 1.2rem + 0.75vw, 1.625rem) * var(--cc-text-scale));
+  --text-h2--line-height: 1.25;
+  --text-h2--font-weight: 600;
+
+  --text-lead: calc(clamp(1.25rem, 1.15rem + 0.4vw, 1.625rem) * var(--cc-text-scale));
+  --text-lead--line-height: 1.32;
+
+  --text-body: calc(1.125rem * var(--cc-text-scale));
+  --text-body--line-height: 1.55;
+
+  --text-small: calc(0.9375rem * var(--cc-text-scale));
+  --text-small--line-height: 1.45;
+}
+
+html[data-larger-text='true'] {
+  --cc-text-scale: 1.25;
+}
+
+@layer base {
+  html {
+    min-height: 100%;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-serif-stack);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-serif-stack);
+    font-size: calc(1.125rem * var(--cc-text-scale));
+    line-height: 1.55;
+    font-weight: 400;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--lilac) 72%, white);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--ink);
+  }
+
+  button,
+  [role='button'],
+  a {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .wordmark {
+    display: inline-block;
+    font-family: var(--font-serif-stack);
+    font-size: calc(clamp(0.9375rem, 0.72rem + 0.95vw, 1.375rem) * var(--cc-text-scale));
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .hero-surface {
+    background-image: var(--hero-gradient);
+    color: var(--ink);
+  }
+
+  .text-pretty-wrap {
+    text-wrap: pretty;
+  }
+
+  /* Inline complaint chip that replaces a GRV reference inside assistant text. */
+  .complaint-chip {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    gap: 0.375rem;
+    border: 1px solid color-mix(in srgb, var(--lilac) 70%, var(--line));
+    border-radius: var(--radius-chip);
+    background-color: color-mix(in srgb, var(--lilac) 14%, var(--surface));
+    padding: 0.0625rem 0.625rem;
+    color: var(--ink);
+    font-size: calc(0.9375rem * var(--cc-text-scale));
+    font-weight: 600;
+    line-height: 1.45;
+    white-space: normal;
+    vertical-align: baseline;
+  }
+
+  .thinking-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .thinking-dots > span {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 9999px;
+    background-color: var(--muted);
+    animation: cc-thinking 1.15s ease-in-out infinite;
+  }
+
+  .thinking-dots > span:nth-child(2) {
+    animation-delay: 0.14s;
+  }
+
+  .thinking-dots > span:nth-child(3) {
+    animation-delay: 0.28s;
+  }
+
+  /* The voice sphere: the app's one living element. Only transform and opacity move, no
+     WebGL, canvas or live blur. Quality tiers hide layers; reduced motion stops everything. */
+  .voice-sphere-stage {
+    --vs-size: clamp(150px, 42vw, 260px);
+    --vs-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --vs-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: calc(var(--vs-size) * 1.44);
+    /* Slightly shorter than wide: the faint outer rings may breathe past the layout box. */
+    height: calc(var(--vs-size) * 1.3);
+    max-width: 100%;
+    margin-top: 0.25rem;
+    isolation: isolate;
+  }
+
+  .voice-sphere-stage--compact {
+    --vs-size: 6rem;
+    width: calc(var(--vs-size) * 1.32);
+    height: calc(var(--vs-size) * 1.32);
+    margin-top: 0.75rem;
+  }
+
+  .voice-sphere__halo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--vs-size) * 1.34);
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.55) 42%,
+      rgba(255, 255, 255, 0) 72%
+    );
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .voice-sphere-rings {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .voice-sphere-rings__ring {
+    --vs-ring-scale: 1.12;
+    --vs-ring-alpha: 0.42;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--vs-size) * var(--vs-ring-scale));
+    height: calc(var(--vs-size) * var(--vs-ring-scale));
+    border: 1px solid color-mix(in srgb, var(--lilac) 82%, transparent);
+    border-radius: 9999px;
+    opacity: var(--vs-ring-alpha);
+    transform: translate(-50%, -50%);
+    transform-origin: center;
+    will-change: transform, opacity;
+  }
+
+  .voice-sphere-rings__ring:nth-child(1) {
+    --vs-ring-scale: 1.13;
+    --vs-ring-alpha: 0.46;
+  }
+
+  .voice-sphere-rings__ring:nth-child(2) {
+    --vs-ring-scale: 1.23;
+    --vs-ring-alpha: 0.3;
+    border-color: color-mix(in srgb, var(--lilac) 72%, var(--sky));
+  }
+
+  .voice-sphere-rings__ring:nth-child(3) {
+    --vs-ring-scale: 1.33;
+    --vs-ring-alpha: 0.19;
+  }
+
+  .voice-sphere-rings__ring:nth-child(4) {
+    --vs-ring-scale: 1.44;
+    --vs-ring-alpha: 0.11;
+    border-color: color-mix(in srgb, var(--lilac) 55%, var(--sky));
+  }
+
+  /* Compact: one quiet ring is enough around the 96 px sphere. */
+  .voice-sphere-stage--compact .voice-sphere-rings__ring:nth-child(n + 3) {
+    display: none;
+  }
+
+  .voice-sphere {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: var(--vs-size);
+    height: var(--vs-size);
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: none;
+    cursor: pointer;
+    transition: transform 160ms var(--vs-ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .voice-sphere:disabled {
+    cursor: default;
+  }
+
+  .voice-sphere:not(:disabled):active {
+    transform: scale(0.97);
+  }
+
+  .voice-sphere__core {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+    transform-origin: center;
+    transition: transform 90ms linear;
+    will-change: transform;
+  }
+
+  .voice-sphere__disc {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 9999px;
+    background:
+      radial-gradient(120% 120% at 28% 18%, #ffffff 0%, rgba(255, 255, 255, 0) 44%),
+      linear-gradient(145deg, #cfe8fb 0%, #f9d9df 38%, #d9c8f4 68%, #bfaee8 100%);
+    box-shadow:
+      inset 0 0 0 1.5px rgba(195, 177, 230, 0.94),
+      inset 0 14px 26px rgba(255, 255, 255, 0.62),
+      inset 0 -22px 40px rgba(151, 130, 214, 0.3),
+      0 0 0 calc(var(--vs-size) * 0.034) rgba(255, 255, 255, 0.44),
+      0 28px 56px -30px rgba(35, 40, 61, 0.36),
+      0 0 58px rgba(255, 255, 255, 0.95);
+    transform-origin: center;
+    will-change: transform;
+  }
+
+  .voice-sphere__swirl {
+    position: absolute;
+    inset: -8%;
+    display: block;
+    transform-origin: center;
+    will-change: transform;
+  }
+
+  .voice-sphere__layer {
+    position: absolute;
+    display: block;
+    border-radius: 9999px;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  .voice-sphere__layer--sky {
+    top: -16%;
+    left: -8%;
+    width: 84%;
+    height: 84%;
+    background: radial-gradient(
+      closest-side,
+      rgba(120, 186, 237, 0.95) 0%,
+      rgba(169, 212, 245, 0.78) 44%,
+      rgba(169, 212, 245, 0) 74%
+    );
+  }
+
+  .voice-sphere__layer--lilac {
+    right: -18%;
+    bottom: -20%;
+    width: 88%;
+    height: 88%;
+    background: radial-gradient(
+      closest-side,
+      rgba(150, 124, 218, 0.92) 0%,
+      rgba(195, 177, 230, 0.74) 46%,
+      rgba(195, 177, 230, 0) 74%
+    );
+  }
+
+  .voice-sphere__layer--coral {
+    bottom: -2%;
+    left: -16%;
+    width: 78%;
+    height: 78%;
+    background: radial-gradient(
+      closest-side,
+      rgba(240, 122, 112, 0.95) 0%,
+      rgba(244, 160, 148, 0.72) 46%,
+      rgba(244, 160, 148, 0) 74%
+    );
+  }
+
+  .voice-sphere__layer--rose {
+    top: 22%;
+    left: 24%;
+    width: 52%;
+    height: 52%;
+    background: radial-gradient(
+      closest-side,
+      rgba(255, 247, 242, 0.95) 0%,
+      rgba(255, 213, 198, 0.48) 52%,
+      rgba(255, 213, 198, 0) 74%
+    );
+    opacity: 0.72;
+  }
+
+  .voice-sphere__warmth {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle at 60% 68%,
+      rgba(240, 108, 92, 0.58) 0%,
+      rgba(244, 160, 148, 0.24) 38%,
+      rgba(244, 160, 148, 0) 68%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 320ms var(--vs-ease-out);
+  }
+
+  .voice-sphere__sheen {
+    position: absolute;
+    top: 7%;
+    left: 13%;
+    width: 46%;
+    height: 26%;
+    border-radius: 9999px;
+    background: radial-gradient(
+      closest-side,
+      rgba(255, 255, 255, 0.86) 0%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: rotate(-16deg);
+    pointer-events: none;
+  }
+
+  .voice-sphere-pill {
+    position: absolute;
+    top: calc(var(--vs-size) * 0.11);
+    left: 50%;
+    z-index: 3;
+    display: inline-flex;
+    min-height: 2rem;
+    max-width: calc(100vw - 2rem);
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.875rem;
+    border: 1px solid color-mix(in srgb, var(--line) 82%, white);
+    border-radius: 9999px;
+    background: var(--surface);
+    box-shadow: 0 8px 20px -12px rgba(35, 40, 61, 0.34);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .voice-sphere-stage--compact .voice-sphere-pill {
+    gap: 0.25rem;
+    padding: 0.1875rem 0.625rem;
+  }
+
+  /* ---------------------------------------------------------------- state motion */
+
+  .voice-sphere-stage[data-state='idle'] .voice-sphere__disc {
+    animation: cc-vs-breathe 4s var(--vs-ease-in-out) infinite;
+  }
+
+  .voice-sphere-stage[data-state='idle'] .voice-sphere__layer--sky {
+    animation: cc-vs-drift-a 13s var(--vs-ease-in-out) infinite;
+  }
+
+  .voice-sphere-stage[data-state='idle'] .voice-sphere__layer--lilac {
+    animation: cc-vs-drift-b 15s var(--vs-ease-in-out) infinite;
+  }
+
+  .voice-sphere-stage[data-state='idle'] .voice-sphere__layer--coral {
+    animation: cc-vs-drift-c 12s var(--vs-ease-in-out) infinite;
+  }
+
+  .voice-sphere-stage[data-state='idle'] .voice-sphere__layer--rose {
+    animation: cc-vs-float 11s var(--vs-ease-in-out) infinite;
+  }
+
+  .voice-sphere-stage[data-state='listening'] .voice-sphere__layer--sky {
+    animation: cc-vs-swell-a 2.6s var(--vs-ease-in-out) infinite;
+  }
+
+  .voice-sphere-stage[data-state='listening'] .voice-sphere__layer--lilac {
+    animation: cc-vs-swell-b 2.9s var(--vs-ease-in-out) -0.7s infinite;
+  }
+
+  .voice-sphere-stage[data-state='listening'] .voice-sphere__layer--coral {
+    animation: cc-vs-swell-c 2.4s var(--vs-ease-in-out) -0.4s infinite;
+  }
+
+  .voice-sphere-stage[data-state='listening'] .voice-sphere__layer--rose {
+    animation: cc-vs-float 2.2s var(--vs-ease-in-out) infinite;
+  }
+
+  .voice-sphere-stage[data-state='listening'] .voice-sphere-rings__ring {
+    animation: cc-vs-ring 2.4s var(--vs-ease-out) infinite;
+  }
+
+  .voice-sphere-stage[data-state='listening'] .voice-sphere-rings__ring:nth-child(1) {
+    animation-delay: -0.3s;
+  }
+
+  .voice-sphere-stage[data-state='listening'] .voice-sphere-rings__ring:nth-child(2) {
+    animation-delay: -0.9s;
+  }
+
+  .voice-sphere-stage[data-state='listening'] .voice-sphere-rings__ring:nth-child(3) {
+    animation-delay: -1.5s;
+  }
+
+  .voice-sphere-stage[data-state='listening'] .voice-sphere-rings__ring:nth-child(4) {
+    animation-delay: -2.1s;
+  }
+
+  /* Thinking: colours turn slowly inward, rings hold still, no ripple. */
+  .voice-sphere-stage[data-state='thinking'] .voice-sphere__swirl {
+    animation: cc-vs-inward 6.5s var(--vs-ease-in-out) infinite;
+  }
+
+  .voice-sphere-stage[data-state='thinking'] .voice-sphere__layer--sky {
+    animation: cc-vs-drift-a 9s var(--vs-ease-in-out) infinite;
+  }
+
+  .voice-sphere-stage[data-state='thinking'] .voice-sphere__layer--coral {
+    animation: cc-vs-drift-c 8s var(--vs-ease-in-out) infinite;
+  }
+
+  .voice-sphere-stage[data-state='speaking'] .voice-sphere__warmth {
+    opacity: 1;
+  }
+
+  .voice-sphere-stage[data-state='speaking'] .voice-sphere__swirl {
+    animation: cc-vs-turn 16s linear infinite;
+  }
+
+  .voice-sphere-stage[data-state='speaking'] .voice-sphere__layer--sky {
+    animation: cc-vs-swell-a 1.9s var(--vs-ease-in-out) infinite;
+  }
+
+  .voice-sphere-stage[data-state='speaking'] .voice-sphere__layer--lilac {
+    animation: cc-vs-swell-b 2.2s var(--vs-ease-in-out) -0.5s infinite;
+  }
+
+  .voice-sphere-stage[data-state='speaking'] .voice-sphere__layer--coral {
+    animation: cc-vs-swell-c 1.7s var(--vs-ease-in-out) -0.3s infinite;
+  }
+
+  .voice-sphere-stage[data-state='speaking'] .voice-sphere__layer--rose {
+    animation: cc-vs-float 1.9s var(--vs-ease-in-out) infinite;
+  }
+
+  /* Paused and error spheres rest still. A paper wash (opacity only) quiets the colours
+     instead of a filter, so no extra raster pass is needed on low-end phones. */
+  .voice-sphere__disc::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: var(--paper);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 240ms var(--vs-ease-out);
+  }
+
+  .voice-sphere-stage[data-state='paused'] .voice-sphere__disc,
+  .voice-sphere-stage[data-state='error'] .voice-sphere__disc {
+    animation: none;
+  }
+
+  .voice-sphere-stage[data-state='paused'] .voice-sphere__disc::after {
+    opacity: 0.36;
+  }
+
+  .voice-sphere-stage[data-state='error'] .voice-sphere__disc {
+    opacity: 0.82;
+  }
+
+  .voice-sphere-stage[data-state='error'] .voice-sphere__disc::after {
+    opacity: 0.58;
+  }
+
+  .voice-sphere-stage[data-quality='still'] .voice-sphere__disc::after {
+    transition: none;
+  }
+
+  .voice-sphere-stage[data-state='paused'] .voice-sphere__swirl,
+  .voice-sphere-stage[data-state='paused'] .voice-sphere__layer,
+  .voice-sphere-stage[data-state='paused'] .voice-sphere-rings__ring,
+  .voice-sphere-stage[data-state='error'] .voice-sphere__swirl,
+  .voice-sphere-stage[data-state='error'] .voice-sphere__layer,
+  .voice-sphere-stage[data-state='error'] .voice-sphere-rings__ring {
+    animation: none;
+  }
+
+  .voice-sphere-stage[data-state='paused'] .voice-sphere__warmth,
+  .voice-sphere-stage[data-state='error'] .voice-sphere__warmth {
+    opacity: 0;
+  }
+
+  .voice-sphere-stage[data-state='paused'] .voice-sphere-rings__ring,
+  .voice-sphere-stage[data-state='error'] .voice-sphere-rings__ring {
+    opacity: calc(var(--vs-ring-alpha) * 0.6);
+  }
+
+  /* ---------------------------------------------------------------- quality tiers */
+
+  /* Lite: two layers, one ring (the outermost); the compact sphere keeps its two. */
+  .voice-sphere-stage[data-quality='lite'] .voice-sphere__layer--lilac,
+  .voice-sphere-stage[data-quality='lite'] .voice-sphere__layer--rose {
+    display: none;
+  }
+
+  .voice-sphere-stage[data-quality='lite'] .voice-sphere-rings__ring:nth-child(n + 2) {
+    display: none;
+  }
+
+  .voice-sphere-stage--compact[data-quality='lite'] .voice-sphere-rings__ring:nth-child(2) {
+    display: none;
+  }
+
+  /* Still (OS reduced motion): colours stay, nothing moves, level pulses are ignored. */
+  .voice-sphere-stage[data-quality='still'] .voice-sphere__disc,
+  .voice-sphere-stage[data-quality='still'] .voice-sphere__swirl,
+  .voice-sphere-stage[data-quality='still'] .voice-sphere__layer,
+  .voice-sphere-stage[data-quality='still'] .voice-sphere-rings__ring {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .voice-sphere-stage[data-quality='still'] .voice-sphere,
+  .voice-sphere-stage[data-quality='still'] .voice-sphere__core,
+  .voice-sphere-stage[data-quality='still'] .voice-sphere__warmth {
+    transition: none !important;
+  }
+
+  .voice-sphere-stage[data-quality='still'] .voice-sphere__core {
+    transform: none !important;
+  }
+
+  /* Off screen or tab hidden: hold every sphere animation where it is. */
+  .voice-sphere-stage[data-paused='true'] * {
+    animation-play-state: paused !important;
+  }
+}
+
+@keyframes cc-vs-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes cc-vs-drift-a {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 7%, 0) scale(1.1);
+  }
+}
+
+@keyframes cc-vs-drift-b {
+  0%,
+  100% {
+    transform: translate3d(3%, 2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-8%, -6%, 0) scale(1.08);
+  }
+}
+
+@keyframes cc-vs-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(7%, -7%, 0) scale(1.1);
+  }
+}
+
+@keyframes cc-vs-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6%, 8%, 0) scale(1.12);
+  }
+}
+
+@keyframes cc-vs-swell-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  35% {
+    transform: translate3d(12%, 10%, 0) scale(1.16);
+  }
+  70% {
+    transform: translate3d(-6%, 4%, 0) scale(0.94);
+  }
+}
+
+@keyframes cc-vs-swell-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  35% {
+    transform: translate3d(-11%, -8%, 0) scale(1.15);
+  }
+  70% {
+    transform: translate3d(6%, -5%, 0) scale(0.95);
+  }
+}
+
+@keyframes cc-vs-swell-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  35% {
+    transform: translate3d(9%, -10%, 0) scale(1.14);
+  }
+  70% {
+    transform: translate3d(-7%, 6%, 0) scale(0.95);
+  }
+}
+
+@keyframes cc-vs-ring {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.86);
+  }
+  22% {
+    opacity: var(--vs-ring-alpha);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes cc-vs-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cc-vs-inward {
+  0% {
+    transform: rotate(0deg) scale(1.04);
+  }
+  50% {
+    transform: rotate(180deg) scale(0.82);
+  }
+  100% {
+    transform: rotate(360deg) scale(1.04);
+  }
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/*
+ * Devanagari: extra line height, no tracking, no synthetic bold or italic, never clip matras.
+ * These rules are intentionally unlayered so they win over Tailwind utility line-heights.
+ */
+:lang(mr),
+:lang(hi) {
+  letter-spacing: 0;
+  font-synthesis: none;
+}
+
+html:lang(mr) body,
+html:lang(hi) body {
+  line-height: 1.7;
+}
+
+:lang(mr) :where(h1, h2, h3, p, li, a, button, label, span, dd, dt, time, code),
+:lang(hi) :where(h1, h2, h3, p, li, a, button, label, span, dd, dt, time, code) {
+  line-height: 1.7;
+}
+
+:lang(mr):where(.text-display, .text-h1, .text-h2, .text-lead),
+:lang(hi):where(.text-display, .text-h1, .text-h2, .text-lead),
+:lang(mr) :where(.text-display, .text-h1, .text-h2, .text-lead),
+:lang(hi) :where(.text-display, .text-h1, .text-h2, .text-lead) {
+  line-height: 1.4;
+}
+
+:lang(mr) :where(h1, h2, h3),
+:lang(hi) :where(h1, h2, h3) {
+  overflow-wrap: anywhere;
+}
+
+/* Radix and sonner entrance motion, disabled when the user asks for less motion. */
+@keyframes cc-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cc-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cc-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cc-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot='dialog-overlay'] {
+    animation: cc-overlay-in 180ms ease-out;
+  }
+
+  [data-slot='dialog-content'] {
+    animation: cc-dialog-in 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-slot='sheet-content'] {
+    animation: cc-sheet-in 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * In-app "Reduce effects" setting: turns off transitions and motion across the app, except
+ * the sphere, which steps down to its lite tier instead (two layers, one ring).
+ */
+html[data-reduce-effects='true'] *:not(.voice-sphere-motion):not(.voice-sphere-motion *),
+html[data-reduce-effects='true'] *::before,
+html[data-reduce-effects='true'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* Caption / transcript / reply motion. Only opacity and small transforms, never layout. */
+.word-rise {
+  display: inline-block;
+  animation: cc-word-rise 320ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation-delay: calc(var(--word-index, 0) * 40ms);
+}
+
+/* Each mounted word fades in; unchanged words stay mounted, corrected ones remount in place. */
+.transcript-word {
+  display: inline;
+  animation: cc-word-fade 220ms ease-out both;
+}
+
+.phrase {
+  transition: opacity 180ms ease-out;
+}
+
+.phrase[data-shown='false'] {
+  opacity: 0;
+}
+
+.confirmation-row {
+  display: inline-block;
+  animation: cc-row-in 220ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation-delay: calc(var(--row-index, 0) * 60ms);
+}
+
+.receipt-check-ring {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: cc-check-ring 240ms ease-out both;
+}
+
+.receipt-check-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: cc-check-draw 340ms cubic-bezier(0.23, 1, 0.32, 1) 110ms forwards;
+}
+
+.receipt-heading {
+  animation: cc-receipt-heading 240ms cubic-bezier(0.23, 1, 0.32, 1) 450ms both;
+}
+
+@keyframes cc-word-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cc-word-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cc-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cc-check-ring {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cc-check-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cc-receipt-heading {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* With motion reduced, these appear in their final state immediately (no delayed blank). */
+@media (prefers-reduced-motion: reduce) {
+  .word-rise,
+  .transcript-word,
+  .phrase,
+  .confirmation-row,
+  .receipt-check-ring,
+  .receipt-check-path,
+  .receipt-heading {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+html[data-reduce-effects='true'] .word-rise,
+html[data-reduce-effects='true'] .transcript-word,
+html[data-reduce-effects='true'] .phrase,
+html[data-reduce-effects='true'] .confirmation-row,
+html[data-reduce-effects='true'] .receipt-check-ring,
+html[data-reduce-effects='true'] .receipt-check-path,
+html[data-reduce-effects='true'] .receipt-heading {
+  opacity: 1 !important;
+  transform: none !important;
+  stroke-dashoffset: 0 !important;
+}
+
+/* Talk layout: the home sphere is centered in the space the measured composer dock leaves free. */
+.talk-page {
+  --talk-dock: 11rem;
+  --talk-top: 7.75rem;
+  /* Space the fixed composer and bottom bar occupy below the section's content. */
+  --talk-clear: 3.5rem;
+  /* The app shell reserves 7rem under every page for the bottom bar. The composer already
+     sits above that bar, so take the reserve back on Talk below desktop. */
+  margin-bottom: -7rem;
+}
+
+/* The heading and sphere are centered in the space the floating dock leaves free. With
+   border-box sizing the bottom padding is part of the minimum height, so a short empty home
+   does not scroll, while taller content (live transcript, long heading) still clears the dock. */
+.talk-home {
+  box-sizing: border-box;
+  min-height: calc(100dvh - var(--talk-top));
+  padding-bottom: calc(var(--talk-dock) + var(--talk-clear));
+}
+
+.talk-end-spacer {
+  height: calc(var(--talk-dock) + var(--talk-clear));
+}
+
+@media (min-width: 768px) {
+  .talk-page {
+    --talk-clear: 1.25rem;
+    margin-bottom: 0;
+  }
+}
+
+/* Live transcript: italic serif in quotes, at most four lines. */
+.transcript-quote {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.transcript-quote::before {
+  content: '\201C';
+}
+
+.transcript-quote::after {
+  content: '\201D';
+}
+
+/* An error reason can be a full sentence, so its pill wraps instead of overflowing. */
+.voice-sphere-stage[data-state='error'] .voice-sphere-pill {
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 2rem));
+  border-radius: 1.25rem;
+  padding: 0.375rem 0.875rem;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.3;
+}
+
+/* Development-only sphere gallery. */
+.sphere-preview-grid .voice-sphere-stage {
+  --vs-size: 84px;
+  width: calc(var(--vs-size) * 1.44);
+  height: calc(var(--vs-size) * 1.44);
+  margin-top: 0;
+}
+
+.sphere-preview-grid .voice-sphere-pill,
+.sphere-preview-grid .voice-sphere-stage[data-state='error'] .voice-sphere-pill {
+  width: auto;
+  max-width: 100%;
+  padding: 0.1875rem 0.5rem;
+  font-size: 0.8125rem;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.2;
+  border-radius: 1rem;
+}

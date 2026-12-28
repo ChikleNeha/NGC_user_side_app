@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Builds
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Environment files (keep examples and the committed dev defaults)
+.env
+.env.local
+.env.*.local
+.env.development
+
+# Lighthouse CI internal state
+.lighthouseci/
+
+# Tests and tooling
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.vite/
+.eslintcache
+
+# Impeccable local-only files
+.impeccable/config.local.json
+.impeccable/review/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
